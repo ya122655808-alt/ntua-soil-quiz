@@ -1,4 +1,4 @@
-// ★ 把你剛剛在 Apps Script「網頁應用程式」複製的網址貼在下面雙引號裡：
+// ★ Apps Script「網頁應用程式」網址：
 const STATS_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbw_ZKauRuMP8yFmg9igkobx9gP2bDP_coYMwlk5NjlKYOmACWgnfCuU3lnMUiOKr-hoFw/exec";
 
 // 6 種角色代號對照：
@@ -386,4 +386,99 @@ function sendQuizStats(winnerType, totalScores) {
 }
 
 function renderAspectPanel(type, aspect) {
-  aspectTabs.forEach((tab) =>
+  aspectTabs.forEach((tab) => {
+    tab.classList.toggle("active", tab.dataset.aspect === aspect);
+  });
+  if (aspectPanel && results[type]?.aspects?.[aspect]) {
+    aspectPanel.textContent = results[type].aspects[aspect];
+  }
+}
+
+function showResult() {
+  const { winnerType, totalScores } = calculateScoresAndType();
+  currentWinnerType = winnerType;
+  currentScores = totalScores;
+  currentAspect = "happiness";
+  if (copyBtn) {
+    copyBtn.textContent = "複製結果去跟同學對照";
+  }
+
+  const result = results[winnerType];
+  if (resultTag) resultTag.textContent = result.tag;
+  if (scoreSummary) {
+    scoreSummary.textContent = `A:${totalScores.A} B:${totalScores.B} C:${totalScores.C} D:${totalScores.D} E:${totalScores.E} F:${totalScores.F}`;
+  }
+
+  if (resultArt) {
+    if (result.image) {
+      resultArt.innerHTML = `<img src="${result.image}" alt="${result.title}" class="art-img" />`;
+    } else {
+      resultArt.textContent = result.emoji;
+    }
+  }
+
+  if (resultTitle) resultTitle.textContent = result.title;
+  if (resultKeywords) resultKeywords.textContent = result.keywords;
+  if (resultDesc) resultDesc.textContent = result.desc;
+  if (buddyBox) buddyBox.textContent = result.buddy;
+
+  renderAspectPanel(currentWinnerType, currentAspect);
+  sendQuizStats(winnerType, totalScores);
+  showScreen(resultScreen);
+}
+
+function buildShareText() {
+  const result = results[currentWinnerType];
+  return [
+    `我是「${result.title}」(${result.tag})`,
+    result.keywords,
+    `分數：A=${currentScores.A} / B=${currentScores.B} / C=${currentScores.C} / D=${currentScores.D} / E=${currentScores.E} / F=${currentScores.F}`,
+    result.aspects.happiness,
+    result.aspects.unhappiness,
+    result.aspects.love,
+    result.aspects.work
+  ].join("\n");
+}
+
+function startQuiz() {
+  currentIndex = 0;
+  answerHistory = [];
+  showScreen(quizScreen);
+  renderQuestion();
+}
+
+if (startBtn) {
+  startBtn.addEventListener("click", startQuiz);
+}
+
+if (prevBtn) {
+  prevBtn.addEventListener("click", () => {
+    if (currentIndex > 0) {
+      currentIndex -= 1;
+      renderQuestion();
+    }
+  });
+}
+
+if (restartBtn) {
+  restartBtn.addEventListener("click", startQuiz);
+}
+
+if (copyBtn) {
+  copyBtn.addEventListener("click", async () => {
+    const text = buildShareText();
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.textContent = "已複製！快去跟同學對照";
+    } catch {
+      copyBtn.textContent = "可手動長按複製結果";
+    }
+  });
+}
+
+aspectTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    currentAspect = tab.dataset.aspect;
+    renderAspectPanel(currentWinnerType, currentAspect);
+  });
+});
