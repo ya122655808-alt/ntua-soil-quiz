@@ -6,63 +6,120 @@
     <title>你是哪一種土？｜台藝大創作與生活樣貌測驗</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
+
   <body>
     <main class="phone-frame">
+
       <!-- 封面頁 -->
       <section id="start-screen" class="screen active">
+
         <span class="badge">NTUA SOIL QUIZ</span>
-        <h1 class="title">測測看，<br />你是台藝大的什麼「土」？</h1>
+
+        <h1 class="title">
+          測測看，<br />
+          你是台藝大的什麼「土」？
+        </h1>
+
         <p class="subtitle">
-          15 道題，測出你在台藝大創作與日常裡的靈魂土質，順便看看大家在<strong>生活的樣貌</strong>，找找身邊的同頻與互補隊友。
+          有人天天待在工作室，有人下課就消失，
+          有人負責分組收尾，有人還在想自己到底為什麼讀藝術。
+          <br /><br />
+          透過 15 道關於創作、生活與人際關係的題目，
+          看看你是哪一種土，也看看在台藝大的日子裡，
+          <strong>什麼事情讓你覺得幸福？</strong>
         </p>
-        <p class="subtitle">BY 大學幸福課 GROUP1調查</p>
+
         <div class="hero-box" id="hero-box">
           <img
             src="all.png"
-            alt="封面主視覺"
-            style="width: 100%; max-height: 200px; object-fit: contain; display: block;"
+            alt="六種土壤角色"
+            class="hero-img"
           />
         </div>
-        <button id="start-btn" class="primary-btn" type="button">開始挖土測驗</button>
+
+        <p class="notice">
+          沒有標準答案，選最接近你平常生活的選項就好。
+          測驗結果僅供趣味探索。
+        </p>
+
+        <button id="start-btn" class="primary-btn" type="button">
+          開始挖土測驗
+        </button>
+
+        <p class="credit">
+          台藝大｜大學幸福課 GROUP 1
+        </p>
+
       </section>
 
       <!-- 題目頁 -->
       <section id="quiz-screen" class="screen">
+
         <div class="progress-wrap">
+
           <div class="progress-top">
-            <span class="progress-text" id="progress-text">第 1 / 15 題</span>
+
+            <span class="progress-text" id="progress-text">
+              第 1 / 15 題
+            </span>
+
             <button id="prev-btn" class="text-btn" type="button">
               ← 上一題
             </button>
+
           </div>
+
           <div class="progress-bar">
             <div class="progress-fill" id="progress-fill"></div>
           </div>
+
         </div>
 
         <h2 id="question-text" class="question-text"></h2>
+
         <div id="options-list" class="options-list"></div>
+
       </section>
 
       <!-- 結果頁 -->
       <section id="result-screen" class="screen">
+
         <div class="result-card">
+
           <div class="result-header-row">
-            <span class="badge" id="result-tag">你的靈魂土質</span>
+
+            <span class="badge" id="result-tag">
+              你的土壤類型
+            </span>
+
             <span class="score-pill" id="score-summary"></span>
+
           </div>
 
           <div class="result-art" id="result-art">🪴</div>
+
           <h2 id="result-title" class="result-title"></h2>
+
           <p id="result-keywords" class="result-keywords"></p>
+
           <p id="result-desc" class="result-desc"></p>
 
-          <!-- 台藝大同學連結提示 -->
+          <!-- 同頻與互補 -->
           <div class="buddy-box" id="buddy-box"></div>
 
-          <!-- 四個討論面向切換 -->
+          <!-- 四個人生面向 -->
           <div class="aspect-section">
-            <div class="aspect-tabs" role="tablist" aria-label="人生面向">
+
+            <h3 class="aspect-heading">
+              那生活中的你呢？
+            </h3>
+
+            <div
+              class="aspect-tabs"
+              role="tablist"
+              aria-label="人生面向"
+            >
+
               <button
                 class="aspect-tab active"
                 data-aspect="happiness"
@@ -70,6 +127,7 @@
               >
                 幸福
               </button>
+
               <button
                 class="aspect-tab"
                 data-aspect="unhappiness"
@@ -77,28 +135,52 @@
               >
                 不幸福
               </button>
-              <button class="aspect-tab" data-aspect="love" type="button">
+
+              <button
+                class="aspect-tab"
+                data-aspect="love"
+                type="button"
+              >
                 愛情
               </button>
-              <button class="aspect-tab" data-aspect="work" type="button">
+
+              <button
+                class="aspect-tab"
+                data-aspect="work"
+                type="button"
+              >
                 麵包
               </button>
+
             </div>
+
             <div class="aspect-panel" id="aspect-panel"></div>
+
           </div>
+
         </div>
 
         <div class="action-group">
+
           <button id="copy-btn" class="primary-btn" type="button">
             複製結果去跟同學對照
           </button>
+
           <button id="restart-btn" class="secondary-btn" type="button">
             重新挖一次
           </button>
+
         </div>
+
+        <p class="credit">
+          台藝大｜大學幸福課 GROUP 1
+        </p>
+
       </section>
+
     </main>
 
     <script src="script.js"></script>
+
   </body>
 </html>
