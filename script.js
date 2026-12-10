@@ -180,6 +180,7 @@ const results = {
   A: {
     tag: "TYPE A · 高濃度生命力",
     emoji: "🌋",
+    image: "a.png",
     title: "你才土勒",
     keywords: "#情緒起伏強烈 #生命力爆棚 #分享欲滿點",
     desc: "情緒雷達永遠開到最大，開心就大笑、崩潰就哀嚎，對生活和創作有著驚人的熱情與分享欲。",
@@ -194,6 +195,7 @@ const results = {
   B: {
     tag: "TYPE B · 靜默系觀察家",
     emoji: "🍄",
+    image: "b.png",
     title: "發霉的土",
     keywords: "#觀察力超強 #默默無名 #淡淡的卻很致命",
     desc: "習慣安靜待在角落，表面上淡淡的、不愛搶風頭，其實心裡早就把細節與荒謬看透透。",
@@ -208,6 +210,7 @@ const results = {
   C: {
     tag: "TYPE C · 冷靜拆解者",
     emoji: "🪨",
+    image: "C.png",
     title: "這太土了",
     keywords: "#思辯型大腦 #客觀理性 #同時也有點冷血",
     desc: "總能退後一步冷靜拆解結構與盲點，客觀、理性，偶爾一針見血到顯得有點冷血。",
@@ -222,6 +225,7 @@ const results = {
   D: {
     tag: "TYPE D · 硬派實作狂",
     emoji: "🧱",
+    image: "d.png",
     title: "快吐土了",
     keywords: "#實踐工藝派 #荷包在哭泣 #先做再說行動派",
     desc: "做了再說的實踐派，買材料不手軟、熬夜趕工不喊苦，雖然常常一邊做一邊覺得快吐土了。",
@@ -236,6 +240,7 @@ const results = {
   E: {
     tag: "TYPE E · 萬能黏著劑",
     emoji: "🏗️",
+    image: "e.png",
     title: "混泥土",
     keywords: "#敘事策展力 #跨界連結王 #通識課沒我不行",
     desc: "擅長把不同人、不同媒材和零散點子串成完整故事，是團隊裡最會整合與黏合的角色。",
@@ -250,6 +255,7 @@ const results = {
   F: {
     tag: "TYPE F · 薛丁格的土",
     emoji: "🛸",
+    image: "f.png",
     title: "不知名土",
     keywords: "#神秘莫測 #屬性極度平均 #未開發的隱藏版",
     desc: "不受單一標籤限制，時而佛系、時而突然神來一筆，充滿尚未被完全開發的未知潛能。",
